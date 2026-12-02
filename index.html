@@ -3,169 +3,316 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>XD Jibon Mahmud — XD4RK-W4RR10R</title>
-<meta name="description" content="Portfolio of XD Jibon Mahmud (XD4RK-W4RR10R) — Python, Cyber Security, Ethical Hacking, Termux, Linux and Android tools." />
+<title>XD Jibon Mahmud — Cyber Security Specialist & Ethical Hacker</title>
+<meta name="description" content="Portfolio of XD Jibon Mahmud (XD4RK-W4RR10R) — Cyber Security Specialist, Ethical Hacker, Python programmer building tools for Termux, Linux and Android." />
+<meta name="theme-color" content="#030507" />
 <link rel="icon" href="https://avatars.githubusercontent.com/u/130215528?v=4" />
 <style>
   :root{
-    --bg:#05070d; --bg2:#0b0f1a; --card:#0d1322; --card2:#10182c;
-    --text:#e6edf3; --muted:#93a4b8; --green:#00ff88; --cyan:#00d4ff;
-    --purple:#a371f7; --border:#1d2a44; --radius:16px;
+    --bg:#030507; --panel:rgba(8,13,18,.88); --panel2:rgba(11,18,24,.94);
+    --text:#e8f1ec; --muted:#8fa39a; --green:#00ff41; --green-dim:#00c853;
+    --red:#ff2a3c; --cyan:#00e5ff; --amber:#ffb300; --border:#14301f;
+    --mono:'JetBrains Mono','Cascadia Code','Courier New',monospace;
+    --radius:14px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    background:
-      radial-gradient(900px 500px at 85% -10%, rgba(0,212,255,.14), transparent 60%),
-      radial-gradient(800px 500px at -10% 20%, rgba(0,255,136,.10), transparent 60%),
-      radial-gradient(700px 500px at 50% 110%, rgba(163,113,247,.12), transparent 60%),
-      var(--bg);
-    color:var(--text); line-height:1.65; overflow-x:hidden;
+    background:var(--bg); color:var(--text); line-height:1.65; overflow-x:hidden;
   }
+  ::selection{background:var(--green);color:#001a08}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#050a08}
+  ::-webkit-scrollbar-thumb{background:#0f3d22;border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--green-dim)}
   a{color:var(--cyan);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
 
+  /* ---------- background layers ---------- */
+  #matrix{position:fixed;inset:0;z-index:0;opacity:.16;pointer-events:none}
+  .grid-bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,42,60,.13), transparent 60%),
+      radial-gradient(900px 560px at -10% 25%, rgba(0,255,65,.10), transparent 60%),
+      radial-gradient(760px 520px at 50% 115%, rgba(0,229,255,.08), transparent 60%),
+      linear-gradient(rgba(0,255,65,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,65,.045) 1px, transparent 1px);
+    background-size:auto,auto,auto,44px 44px,44px 44px;
+  }
+  .scanlines{
+    position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scanlines{display:none}
+    *{animation:none !important;transition:none !important}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- nav ---------- */
   nav{
-    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
-    background:rgba(5,7,13,.78);border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(3,5,7,.82);border-bottom:1px solid var(--border);
   }
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-  .logo{font-family:'Courier New',monospace;font-weight:700;font-size:1.05rem;color:var(--green);letter-spacing:.5px}
-  .logo span{color:var(--cyan)}
-  .navlinks{display:flex;gap:22px;font-size:.95rem}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:13px;padding-bottom:13px}
+  .logo{font-family:var(--mono);font-weight:700;font-size:1rem;color:var(--green);letter-spacing:.5px}
+  .logo .red{color:var(--red)}
+  .logo .prompt{color:var(--muted)}
+  .navlinks{display:flex;gap:22px;font-family:var(--mono);font-size:.9rem}
   .navlinks a{color:var(--muted)}
-  .navlinks a:hover{color:var(--green);text-decoration:none}
-  @media(max-width:640px){.navlinks{gap:14px;font-size:.88rem}}
+  .navlinks a::before{content:'./';color:var(--green-dim)}
+  .navlinks a:hover{color:var(--green);text-decoration:none;text-shadow:0 0 12px rgba(0,255,65,.7)}
+  .status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  @media(max-width:760px){.status{display:none}.navlinks{gap:14px;font-size:.82rem}}
 
-  header{padding:72px 0 56px;text-align:center}
+  /* ---------- hero ---------- */
+  header{padding:76px 0 60px;text-align:center;position:relative}
+  .avatar-ring{position:relative;width:164px;height:164px;margin:0 auto}
+  .avatar-ring::before,.avatar-ring::after{
+    content:'';position:absolute;inset:-10px;border-radius:50%;
+    border:1px dashed rgba(0,255,65,.55);animation:spin 22s linear infinite;
+  }
+  .avatar-ring::after{inset:-20px;border-color:rgba(255,42,60,.35);animation-direction:reverse;animation-duration:34s}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .avatar{
-    width:148px;height:148px;border-radius:50%;object-fit:cover;
+    width:164px;height:164px;border-radius:50%;object-fit:cover;display:block;
     border:3px solid var(--green);
-    box-shadow:0 0 0 6px rgba(0,255,136,.12),0 0 44px rgba(0,255,136,.35);
+    box-shadow:0 0 0 6px rgba(0,255,65,.08),0 0 52px rgba(0,255,65,.38),0 0 90px rgba(255,42,60,.18);
   }
-  h1{font-size:clamp(2rem,6vw,3.4rem);margin:22px 0 6px;line-height:1.15}
-  h1 .grad{background:linear-gradient(90deg,var(--green),var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .handle{font-family:'Courier New',monospace;color:var(--muted);font-size:1.05rem}
+  .access{
+    display:inline-block;margin-top:30px;font-family:var(--mono);font-size:.8rem;letter-spacing:2.5px;
+    color:var(--red);border:1px solid rgba(255,42,60,.55);padding:5px 16px;border-radius:4px;
+    background:rgba(255,42,60,.07);text-transform:uppercase;
+  }
+  h1{
+    font-size:clamp(2.1rem,6.5vw,3.7rem);margin:18px 0 4px;line-height:1.12;
+    font-family:var(--mono);letter-spacing:-.5px;
+  }
+  .glitch{position:relative;display:inline-block;color:var(--text)}
+  .glitch::before,.glitch::after{
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  }
+  .glitch::before{color:var(--red);z-index:-1;animation:glitch1 3.4s infinite steps(2,end)}
+  .glitch::after{color:var(--cyan);z-index:-2;animation:glitch2 2.9s infinite steps(2,end)}
+  @keyframes glitch1{
+    0%,88%,100%{transform:none;opacity:0}
+    90%{transform:translate(-3px,1px);opacity:.85}
+    94%{transform:translate(3px,-1px);opacity:.85}
+    98%{transform:translate(-2px,0);opacity:.6}
+  }
+  @keyframes glitch2{
+    0%,86%,100%{transform:none;opacity:0}
+    89%{transform:translate(3px,-1px);opacity:.8}
+    93%{transform:translate(-3px,1px);opacity:.8}
+    97%{transform:translate(2px,0);opacity:.55}
+  }
+  .role{
+    font-family:var(--mono);font-size:clamp(.95rem,2.6vw,1.2rem);color:var(--green);
+    text-shadow:0 0 16px rgba(0,255,65,.55);margin-top:8px;
+  }
+  .role .sep{color:var(--red)}
+  .handle{font-family:var(--mono);color:var(--muted);margin-top:10px;font-size:.98rem}
   .handle b{color:var(--cyan);font-weight:600}
-  .tagline{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:1.05rem}
-  .typed-line{font-family:'Courier New',monospace;color:var(--green);margin-top:20px;font-size:1.05rem;min-height:1.6em}
-  .typed-line .cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  .tagline{max-width:700px;margin:18px auto 0;color:var(--muted);font-size:1.04rem}
+  .typed-line{font-family:var(--mono);color:var(--green);margin-top:22px;font-size:1.02rem;min-height:1.6em}
+  .typed-line .path{color:var(--cyan)}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);vertical-align:text-bottom;box-shadow:0 0 10px var(--green);animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
-  .badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:26px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:28px}
   .badge{
-    font-size:.82rem;font-weight:600;letter-spacing:.4px;padding:6px 14px;border-radius:999px;
-    border:1px solid var(--border);background:rgba(13,19,34,.85);color:var(--text);
+    font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.6px;
+    padding:6px 14px;border-radius:4px;border:1px solid var(--border);
+    background:rgba(8,13,18,.88);color:var(--text);text-transform:uppercase;
   }
-  .badge.g{border-color:rgba(0,255,136,.5);color:var(--green)}
-  .badge.c{border-color:rgba(0,212,255,.5);color:var(--cyan)}
-  .badge.p{border-color:rgba(163,113,247,.5);color:var(--purple)}
-  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .badge.g{border-color:rgba(0,255,65,.55);color:var(--green);box-shadow:inset 0 0 14px rgba(0,255,65,.08)}
+  .badge.r{border-color:rgba(255,42,60,.6);color:#ff5c6c;box-shadow:inset 0 0 14px rgba(255,42,60,.10)}
+  .badge.c{border-color:rgba(0,229,255,.5);color:var(--cyan)}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
   .btn{
-    display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.98rem;
+    display:inline-block;padding:13px 28px;border-radius:6px;font-weight:700;font-size:.97rem;
+    font-family:var(--mono);letter-spacing:.4px;
     transition:transform .15s ease,box-shadow .15s ease;
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
   }
   .btn:hover{text-decoration:none;transform:translateY(-2px)}
-  .btn.primary{background:linear-gradient(90deg,var(--green),var(--cyan));color:#04120a;box-shadow:0 8px 28px rgba(0,255,136,.28)}
-  .btn.ghost{border:1px solid var(--border);color:var(--text);background:rgba(13,19,34,.7)}
+  .btn.primary{background:linear-gradient(90deg,var(--green-dim),var(--green));color:#001a08;box-shadow:0 8px 30px rgba(0,255,65,.30)}
+  .btn.danger{background:linear-gradient(90deg,#b3001b,var(--red));color:#fff;box-shadow:0 8px 30px rgba(255,42,60,.28)}
+  .btn.ghost{border:1px solid var(--border);color:var(--text);background:rgba(8,13,18,.8)}
 
-  section{padding:52px 0}
-  h2{font-size:1.7rem;margin-bottom:8px}
-  h2 .hash{color:var(--green);font-family:'Courier New',monospace}
-  .sub{color:var(--muted);margin-bottom:28px}
+  .hud{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:46px auto 0}
+  @media(max-width:700px){.hud{grid-template-columns:repeat(2,1fr)}}
+  .hud .cell{
+    background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 10px;
+    position:relative;overflow:hidden;
+  }
+  .hud .cell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent)}
+  .hud .num{font-family:var(--mono);font-size:1.55rem;font-weight:700;color:var(--green);text-shadow:0 0 14px rgba(0,255,65,.5)}
+  .hud .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;margin-top:2px}
 
-  .about{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:start}
-  @media(max-width:820px){.about{grid-template-columns:1fr}}
-  .panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  /* ---------- sections ---------- */
+  section{padding:56px 0;position:relative}
+  h2{font-family:var(--mono);font-size:1.65rem;margin-bottom:6px}
+  h2 .hash{color:var(--red)}
+  h2 .path{color:var(--green)}
+  .sub{color:var(--muted);margin-bottom:30px;font-family:var(--mono);font-size:.92rem}
+  .sub::before{content:'// ';color:var(--green-dim)}
+
+  .panel{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+    box-shadow:0 18px 44px rgba(0,0,0,.5);
+  }
+  .about{display:grid;grid-template-columns:1.25fr .9fr;gap:26px;align-items:start}
+  @media(max-width:840px){.about{grid-template-columns:1fr}}
   .panel ul{list-style:none}
   .panel li{padding:7px 0;color:var(--muted)}
   .panel li b{color:var(--text)}
-  .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--green);padding-left:16px;margin-top:20px}
-  .gifbox img{width:100%;border-radius:12px;display:block;border:1px solid var(--border)}
-  .gifbox figcaption{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px;font-family:'Courier New',monospace}
+  .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--red);padding-left:16px;margin-top:20px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  .terminal{
+    background:#04080a;border:1px solid var(--border);border-radius:12px;overflow:hidden;
+    box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(0,255,65,.07);
+    font-family:var(--mono);font-size:.9rem;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;
+    background:#0a1116;border-bottom:1px solid var(--border);
+  }
+  .tdot{width:12px;height:12px;border-radius:50%}
+  .tdot.r{background:#ff5f57}.tdot.y{background:#febc2e}.tdot.g{background:#28c840}
+  .term-title{margin-left:8px;color:var(--muted);font-size:.82rem}
+  .term-body{padding:16px 18px;min-height:190px;color:#b9f6ca;white-space:pre-wrap;word-break:break-word}
+  .term-body .p{color:var(--cyan)}
+  .term-body .r{color:#ff5c6c}
+  .term-input{display:flex;align-items:center;gap:8px;padding:0 18px 16px}
+  .term-input .p{color:var(--cyan);font-family:var(--mono)}
+  .term-input input{
+    flex:1;background:transparent;border:none;outline:none;color:var(--green);
+    font-family:var(--mono);font-size:.92rem;caret-color:var(--green);
+  }
+  .gifbox{margin-top:26px}
+  .gifbox img{width:100%;border-radius:12px;display:block;border:1px solid var(--border);box-shadow:0 0 34px rgba(0,255,65,.10)}
+  .gifbox figcaption{text-align:center;color:var(--muted);font-size:.86rem;margin-top:10px;font-family:var(--mono)}
+
+  /* ---------- projects ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:20px}
   @media(max-width:400px){.grid{grid-template-columns:1fr}}
   .card{
-    background:linear-gradient(180deg,var(--card2),var(--card));
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
     border:1px solid var(--border);border-radius:var(--radius);padding:24px;
-    display:flex;flex-direction:column;gap:10px;
+    display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;
     transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
   }
-  .card:hover{transform:translateY(-4px);border-color:rgba(0,255,136,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .card::before{
+    content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+    background:linear-gradient(180deg,var(--green),transparent);
+    opacity:0;transition:opacity .18s ease;
+  }
+  .card:hover{transform:translateY(-5px);border-color:rgba(0,255,65,.6);box-shadow:0 16px 38px rgba(0,0,0,.55),0 0 28px rgba(0,255,65,.12)}
+  .card:hover::before{opacity:1}
   .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .card h3{font-size:1.12rem;word-break:break-word}
+  .card .file{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:1px}
+  .card h3{font-size:1.13rem;word-break:break-word;font-family:var(--mono)}
   .card h3 a{color:var(--text)}
-  .card h3 a:hover{color:var(--green);text-decoration:none}
-  .star{color:#e3b341;font-size:.9rem;white-space:nowrap}
+  .card h3 a:hover{color:var(--green);text-decoration:none;text-shadow:0 0 12px rgba(0,255,65,.6)}
+  .star{color:var(--amber);font-size:.9rem;white-space:nowrap;font-family:var(--mono)}
   .card p{color:var(--muted);font-size:.96rem;flex:1}
   .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .tag{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.3)}
-  .tag.py{background:rgba(55,118,171,.18);color:#7cc4ff;border-color:rgba(55,118,171,.5)}
-  .tag.kt{background:rgba(127,82,255,.16);color:#c4a8ff;border-color:rgba(127,82,255,.45)}
+  .tag{font-family:var(--mono);font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:4px;background:rgba(0,229,255,.08);color:var(--cyan);border:1px solid rgba(0,229,255,.3)}
+  .tag.py{background:rgba(0,255,65,.08);color:var(--green);border-color:rgba(0,255,65,.35)}
+  .tag.kt{background:rgba(255,42,60,.09);color:#ff7a88;border-color:rgba(255,42,60,.4)}
 
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-  .skill h3{font-size:1.02rem;margin-bottom:14px}
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+  .skill h3{font-size:1rem;margin-bottom:14px;font-family:var(--mono)}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(13,19,34,.85);color:var(--muted)}
-  .chip:hover{color:var(--green);border-color:rgba(0,255,136,.5)}
+  .chip{
+    font-family:var(--mono);font-size:.83rem;padding:5px 12px;border-radius:4px;
+    border:1px solid var(--border);background:rgba(8,13,18,.88);color:var(--muted);
+    transition:color .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  .chip:hover{color:var(--green);border-color:rgba(0,255,65,.55);box-shadow:0 0 14px rgba(0,255,65,.16)}
 
   .stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-  .stats img{max-width:100%;height:auto;border-radius:12px}
+  .stats img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
 
   .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .social{
-    padding:11px 22px;border-radius:999px;border:1px solid var(--border);
-    background:rgba(13,19,34,.85);color:var(--text);font-weight:600;font-size:.95rem;
-    transition:transform .15s ease,border-color .15s ease,color .15s ease;
+    font-family:var(--mono);padding:11px 22px;border-radius:6px;border:1px solid var(--border);
+    background:rgba(8,13,18,.88);color:var(--text);font-weight:600;font-size:.92rem;
+    transition:transform .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;
   }
-  .social:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(0,255,136,.6);color:var(--green)}
+  .social:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(0,255,65,.65);color:var(--green);box-shadow:0 0 20px rgba(0,255,65,.18)}
 
-  footer{border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted)}
+  footer{border-top:1px solid var(--border);padding:36px 0 46px;text-align:center;color:var(--muted);position:relative;z-index:2}
   footer .anon{font-style:italic;margin-bottom:10px}
-  footer .mono{font-family:'Courier New',monospace;font-size:.9rem}
+  footer .mono{font-family:var(--mono);font-size:.88rem}
+  footer .mono .g{color:var(--green)}
 </style>
 </head>
 <body>
 
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
 <nav>
   <div class="wrap">
-    <div class="logo">XD4RK<span>-</span>W4RR10R</div>
+    <div class="logo"><span class="prompt">root@</span>XD4RK<span class="red">-</span>W4RR10R<span class="prompt">:~#</span></div>
     <div class="navlinks">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
     </div>
+    <div class="status"><span class="dot"></span> SYSTEM ONLINE</div>
   </div>
 </nav>
 
 <header>
   <div class="wrap">
-    <img class="avatar" src="https://avatars.githubusercontent.com/u/130215528?v=4" alt="XD Jibon Mahmud" />
-    <h1>Hi 👋 I'm <span class="grad">XD Jibon Mahmud</span></h1>
-    <p class="handle"><b>XD4RK-W4RR10R</b> · XDark Warrior</p>
-    <p class="tagline">Python programmer and cyber security enthusiast building tools for Termux, Linux and Android since 2023.</p>
-    <p class="typed-line">&gt; <span id="typed"></span><span class="cursor"></span></p>
+    <div class="avatar-ring">
+      <img class="avatar" src="https://avatars.githubusercontent.com/u/130215528?v=4" alt="XD Jibon Mahmud" />
+    </div>
+    <div><span class="access">⚠ Authorized Personnel Only</span></div>
+    <h1><span class="glitch" data-text="XD Jibon Mahmud">XD Jibon Mahmud</span></h1>
+    <p class="role">Cyber Security Specialist <span class="sep">|</span> Ethical Hacker <span class="sep">|</span> Red Team Mindset 🥶</p>
+    <p class="handle"><b>XD4RK-W4RR10R</b> · XDark Warrior · since 2023</p>
+    <p class="tagline">Python programmer and security researcher building offensive &amp; defensive tools for Termux, Linux and Android. Think like an attacker. Build like a defender.</p>
+    <p class="typed-line"><span class="path">root@xdark:~#</span> <span id="typed"></span><span class="cursor"></span></p>
     <div class="badges">
       <span class="badge g">Python</span>
+      <span class="badge r">Ethical Hacking</span>
       <span class="badge">Cyber Security</span>
-      <span class="badge p">Ethical Hacking</span>
+      <span class="badge r">Red Team</span>
       <span class="badge c">Android</span>
       <span class="badge">Termux</span>
       <span class="badge c">Linux</span>
     </div>
     <div class="cta">
-      <a class="btn primary" href="#projects">View Projects</a>
-      <a class="btn ghost" href="https://github.com/XD4RK-W4RR10R" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn primary" href="#projects">&gt; View Projects</a>
+      <a class="btn danger" href="https://github.com/XD4RK-W4RR10R" target="_blank" rel="noopener">GitHub Profile</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+    <div class="hud">
+      <div class="cell"><div class="num">6+</div><div class="lbl">Projects</div></div>
+      <div class="cell"><div class="num">2023</div><div class="lbl">Hacking Since</div></div>
+      <div class="cell"><div class="num">Python</div><div class="lbl">Main Weapon</div></div>
+      <div class="cell"><div class="num">24/7</div><div class="lbl">System Online</div></div>
     </div>
   </div>
 </header>
 
 <section id="about">
   <div class="wrap">
-    <h2><span class="hash">#</span> About Me</h2>
+    <h2><span class="hash">#</span> <span class="path">whoami</span></h2>
     <p class="sub">The rarest common race on earth — meet us, we are the hackers.</p>
     <div class="about">
       <div class="panel">
@@ -179,71 +326,70 @@
           <li>⚡ Fun fact: <b>Has access to sensitive data — hides passwords under the keyboard</b></li>
         </ul>
         <p class="quote">“We are cheaters... but we don't cheat humanity! We hate study... but we love technology! The world can't change us... but we can change the world!”</p>
+        <figure class="gifbox">
+          <img src="https://media.tenor.com/rePDfDWO3XoAAAAd/hacking.gif" alt="Coding" loading="lazy" />
+          <figcaption>// coding mode: ON</figcaption>
+        </figure>
       </div>
-      <figure class="gifbox">
-        <img src="https://media.tenor.com/rePDfDWO3XoAAAAd/hacking.gif" alt="Coding" loading="lazy" />
-        <figcaption>// coding mode: ON</figcaption>
-      </figure>
+      <div class="terminal" aria-label="Interactive terminal">
+        <div class="term-bar">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="term-title">xdark@kali: ~/portfolio</span>
+        </div>
+        <div class="term-body" id="termOut"></div>
+        <div class="term-input">
+          <span class="p">root@xdark:~#</span>
+          <input id="termIn" type="text" placeholder="type 'help' and press Enter" autocomplete="off" spellcheck="false" aria-label="Terminal command input" />
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <h2><span class="hash">#</span> Featured Projects</h2>
-    <p class="sub">Open-source tools and Android projects from my GitHub.</p>
+    <h2><span class="hash">#</span> <span class="path">./projects</span></h2>
+    <p class="sub">Arsenal — open-source tools &amp; Android projects from my GitHub.</p>
     <div class="grid">
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup" target="_blank" rel="noopener">Termux-Basic-Package-Setup</a></h3>
-          <span class="star">★ 9</span>
-        </div>
+        <div class="top"><span class="file">~/tools/termux</span><span class="star">★ 9</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup" target="_blank" rel="noopener">Termux-Basic-Package-Setup</a></h3>
         <p>All-in-one basic package setup tool for Termux &amp; Linux — profile-based installs (basic / standard / advanced / full), running since 2023.</p>
         <div class="tags"><span class="tag py">Python</span><span class="tag">Termux</span><span class="tag">Linux</span></div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/WiFi-Phantom" target="_blank" rel="noopener">WiFi-Phantom</a></h3>
-          <span class="star">★ 0</span>
-        </div>
+        <div class="top"><span class="file">~/tools/wifi</span><span class="star">★ 0</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/WiFi-Phantom" target="_blank" rel="noopener">WiFi-Phantom</a></h3>
         <p>Advanced Wi-Fi security suite for rooted &amp; non-rooted Android devices — no external adapter required.</p>
         <div class="tags"><span class="tag py">Python</span><span class="tag">Wi-Fi</span><span class="tag">Android</span></div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/telegram-scraper-tool" target="_blank" rel="noopener">telegram-scraper-tool</a></h3>
-          <span class="star">★ 2</span>
-        </div>
+        <div class="top"><span class="file">~/tools/telegram</span><span class="star">★ 2</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/telegram-scraper-tool" target="_blank" rel="noopener">telegram-scraper-tool</a></h3>
         <p>Advanced Telegram group/channel scraper and auto-adder tool, built on Telethon.</p>
         <div class="tags"><span class="tag py">Python</span><span class="tag">Telegram</span><span class="tag">Telethon</span></div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/File-Dump" target="_blank" rel="noopener">File-Dump</a></h3>
-          <span class="star">★ 3</span>
-        </div>
+        <div class="top"><span class="file">~/tools/facebook</span><span class="star">★ 3</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/File-Dump" target="_blank" rel="noopener">File-Dump</a></h3>
         <p>Facebook file dumping tools.</p>
         <div class="tags"><span class="tag py">Python</span><span class="tag">Facebook</span></div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/FloatDesk" target="_blank" rel="noopener">FloatDesk</a></h3>
-          <span class="star">★ 0</span>
-        </div>
+        <div class="top"><span class="file">~/apps/android</span><span class="star">★ 0</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/FloatDesk" target="_blank" rel="noopener">FloatDesk</a></h3>
         <p>Floating Android project.</p>
         <div class="tags"><span class="tag kt">Kotlin</span><span class="tag">Android</span></div>
       </article>
 
       <article class="card">
-        <div class="top">
-          <h3><a href="https://github.com/XD4RK-W4RR10R/GAISZip2Apk" target="_blank" rel="noopener">GAISZip2Apk</a></h3>
-          <span class="star">★ 0</span>
-        </div>
+        <div class="top"><span class="file">~/apps/android</span><span class="star">★ 0</span></div>
+        <h3><a href="https://github.com/XD4RK-W4RR10R/GAISZip2Apk" target="_blank" rel="noopener">GAISZip2Apk</a></h3>
         <p>ZIP to APK Android utility.</p>
         <div class="tags"><span class="tag kt">Kotlin</span><span class="tag">Android</span></div>
       </article>
@@ -254,8 +400,8 @@
 
 <section id="skills">
   <div class="wrap">
-    <h2><span class="hash">#</span> Languages &amp; Tools</h2>
-    <p class="sub">What I build with.</p>
+    <h2><span class="hash">#</span> <span class="path">./skills --all</span></h2>
+    <p class="sub">Weapons &amp; tools of the trade.</p>
     <div class="skills">
       <div class="panel skill">
         <h3>💻 Languages</h3>
@@ -294,8 +440,8 @@
 
 <section id="stats">
   <div class="wrap">
-    <h2><span class="hash">#</span> GitHub Stats</h2>
-    <p class="sub">Live from GitHub.</p>
+    <h2><span class="hash">#</span> <span class="path">./stats --live</span></h2>
+    <p class="sub">Live telemetry from GitHub.</p>
     <div class="stats">
       <img height="165" src="https://github-readme-stats.vercel.app/api?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;theme=tokyonight&amp;hide_border=true" alt="GitHub stats" loading="lazy" />
       <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" alt="Top languages" loading="lazy" />
@@ -305,8 +451,8 @@
 
 <section id="contact">
   <div class="wrap" style="text-align:center">
-    <h2><span class="hash">#</span> Connect With Me</h2>
-    <p class="sub">Find me around the internet.</p>
+    <h2><span class="hash">#</span> <span class="path">./contact</span></h2>
+    <p class="sub" style="text-align:center">Establish a secure connection.</p>
     <div class="socials">
       <a class="social" href="https://github.com/XD4RK-W4RR10R" target="_blank" rel="noopener">GitHub</a>
       <a class="social" href="https://x.com/xdark_warrior" target="_blank" rel="noopener">X / Twitter</a>
@@ -322,18 +468,20 @@
 <footer>
   <div class="wrap">
     <p class="anon">“We are Anonymous. We are Legion. We do not forgive. We do not forget. Expect us.”</p>
-    <p class="mono">© <span id="year"></span> XD Jibon Mahmud · XD4RK-W4RR10R · XDark Warrior</p>
+    <p class="mono"><span class="g">root@xdark:~#</span> © <span id="year"></span> XD Jibon Mahmud · XD4RK-W4RR10R · XDark Warrior · <span class="g">connection secure 🔒</span></p>
   </div>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* typing effect */
   const lines = [
-    'Python Programming',
-    'Cyber Security',
-    'Ethical Hacking',
-    'Termux & Linux Tools',
-    'Android Development'
+    'whoami → Cyber Security Specialist',
+    'nmap -sV target … ethical hacking',
+    'python3 exploit.py --red-team',
+    'termux-setup --full … done',
+    'android --build … success'
   ];
   const el = document.getElementById('typed');
   let li = 0, ci = 0, deleting = false;
@@ -342,15 +490,76 @@
     el.textContent = word.slice(0, ci);
     if(!deleting){
       ci++;
-      if(ci > word.length){ deleting = true; return setTimeout(tick, 1600); }
-      return setTimeout(tick, 75);
-    } else {
-      ci--;
-      if(ci === 0){ deleting = false; li = (li + 1) % lines.length; return setTimeout(tick, 350); }
-      return setTimeout(tick, 38);
+      if(ci > word.length){ deleting = true; return setTimeout(tick, 1700); }
+      return setTimeout(tick, 62);
     }
+    ci--;
+    if(ci === 0){ deleting = false; li = (li + 1) % lines.length; return setTimeout(tick, 340); }
+    return setTimeout(tick, 30);
   }
   tick();
+
+  /* matrix rain */
+  (function(){
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+    const chars = 'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF<>/\\|#$%&@';
+    let cols, drops, W, H;
+    const FS = 15;
+    function resize(){
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      cols = Math.floor(W / FS);
+      drops = Array.from({length: cols}, () => Math.random() * -60);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){ canvas.style.display = 'none'; return; }
+    setInterval(function(){
+      ctx.fillStyle = 'rgba(3,5,7,0.09)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.font = FS + 'px monospace';
+      for(let i = 0; i < cols; i++){
+        const ch = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillStyle = Math.random() < 0.02 ? '#ff2a3c' : '#00ff41';
+        ctx.fillText(ch, i * FS, drops[i] * FS);
+        if(drops[i] * FS > H && Math.random() > 0.976) drops[i] = 0;
+        drops[i]++;
+      }
+    }, 55);
+  })();
+
+  /* interactive terminal */
+  (function(){
+    const out = document.getElementById('termOut');
+    const input = document.getElementById('termIn');
+    const banner =
+      '<span class="p">┌─[xdark@kali]─[~/portfolio]</span>\n' +
+      '<span class="p">└──╼ $</span> ./welcome.sh\n' +
+      'Access granted. Welcome, visitor. 🥶\n' +
+      'Type <b>help</b> to see available commands.\n';
+    out.innerHTML = banner;
+    const cmds = {
+      help: 'Available commands:\n  whoami    → who is XD Jibon Mahmud\n  skills    → languages & tools\n  projects  → featured projects\n  contact   → how to reach me\n  socials   → social links\n  clear     → clear terminal',
+      whoami: 'XD Jibon Mahmud (XD4RK-W4RR10R)\nCyber Security Specialist | Ethical Hacker\nXDark Warrior · building tools since 2023',
+      skills: 'Python · Kotlin · Java · JavaScript · PHP · Bash\nAndroid · Termux · Linux · Docker · Firebase',
+      projects: 'Termux-Basic-Package-Setup ★9\nWiFi-Phantom · telegram-scraper-tool ★2\nFile-Dump ★3 · FloatDesk · GAISZip2Apk\n→ github.com/XD4RK-W4RR10R',
+      contact: 'Email: xdarkwarrior0@gmail.com\nWeb:   xdark-warrior.github.io',
+      socials: 'X: @xdark_warrior\nFacebook: facebook.com/xdarkwarrior\nInstagram: @xdark_warrior\nYouTube: @xdark_warrior'
+    };
+    input.addEventListener('keydown', function(e){
+      if(e.key !== 'Enter') return;
+      const raw = input.value.trim();
+      const cmd = raw.toLowerCase();
+      input.value = '';
+      if(cmd === 'clear'){ out.innerHTML = banner; return; }
+      let res = cmds[cmd];
+      if(!res && cmd) res = '<span class="r">bash: ' + raw.replace(/</g,'&lt;') + ': command not found</span>\nType <b>help</b> for available commands.';
+      out.innerHTML += '\n<span class="p">root@xdark:~#</span> ' + raw.replace(/</g,'&lt;') + (res ? '\n' + res + '\n' : '\n');
+      out.scrollTop = out.scrollHeight;
+    });
+  })();
 </script>
 </body>
 </html>
