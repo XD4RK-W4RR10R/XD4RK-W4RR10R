@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XD Jibon Mahmud — XD4RK-W4RR10R</title>
+<meta name="description" content="Portfolio of XD Jibon Mahmud (XD4RK-W4RR10R) — Python, Cyber Security, Ethical Hacking, Termux, Linux and Android tools." />
+<link rel="icon" href="https://avatars.githubusercontent.com/u/130215528?v=4" />
+<style>
+  :root{
+    --bg:#05070d; --bg2:#0b0f1a; --card:#0d1322; --card2:#10182c;
+    --text:#e6edf3; --muted:#93a4b8; --green:#00ff88; --cyan:#00d4ff;
+    --purple:#a371f7; --border:#1d2a44; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(0,212,255,.14), transparent 60%),
+      radial-gradient(800px 500px at -10% 20%, rgba(0,255,136,.10), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(163,113,247,.12), transparent 60%),
+      var(--bg);
+    color:var(--text); line-height:1.65; overflow-x:hidden;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  nav{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(5,7,13,.78);border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .logo{font-family:'Courier New',monospace;font-weight:700;font-size:1.05rem;color:var(--green);letter-spacing:.5px}
+  .logo span{color:var(--cyan)}
+  .navlinks{display:flex;gap:22px;font-size:.95rem}
+  .navlinks a{color:var(--muted)}
+  .navlinks a:hover{color:var(--green);text-decoration:none}
+  @media(max-width:640px){.navlinks{gap:14px;font-size:.88rem}}
+
+  header{padding:72px 0 56px;text-align:center}
+  .avatar{
+    width:148px;height:148px;border-radius:50%;object-fit:cover;
+    border:3px solid var(--green);
+    box-shadow:0 0 0 6px rgba(0,255,136,.12),0 0 44px rgba(0,255,136,.35);
+  }
+  h1{font-size:clamp(2rem,6vw,3.4rem);margin:22px 0 6px;line-height:1.15}
+  h1 .grad{background:linear-gradient(90deg,var(--green),var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .handle{font-family:'Courier New',monospace;color:var(--muted);font-size:1.05rem}
+  .handle b{color:var(--cyan);font-weight:600}
+  .tagline{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:1.05rem}
+  .typed-line{font-family:'Courier New',monospace;color:var(--green);margin-top:20px;font-size:1.05rem;min-height:1.6em}
+  .typed-line .cursor{display:inline-block;width:9px;height:1.05em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:26px}
+  .badge{
+    font-size:.82rem;font-weight:600;letter-spacing:.4px;padding:6px 14px;border-radius:999px;
+    border:1px solid var(--border);background:rgba(13,19,34,.85);color:var(--text);
+  }
+  .badge.g{border-color:rgba(0,255,136,.5);color:var(--green)}
+  .badge.c{border-color:rgba(0,212,255,.5);color:var(--cyan)}
+  .badge.p{border-color:rgba(163,113,247,.5);color:var(--purple)}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;font-size:.98rem;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-2px)}
+  .btn.primary{background:linear-gradient(90deg,var(--green),var(--cyan));color:#04120a;box-shadow:0 8px 28px rgba(0,255,136,.28)}
+  .btn.ghost{border:1px solid var(--border);color:var(--text);background:rgba(13,19,34,.7)}
+
+  section{padding:52px 0}
+  h2{font-size:1.7rem;margin-bottom:8px}
+  h2 .hash{color:var(--green);font-family:'Courier New',monospace}
+  .sub{color:var(--muted);margin-bottom:28px}
+
+  .about{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:start}
+  @media(max-width:820px){.about{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .panel ul{list-style:none}
+  .panel li{padding:7px 0;color:var(--muted)}
+  .panel li b{color:var(--text)}
+  .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--green);padding-left:16px;margin-top:20px}
+  .gifbox img{width:100%;border-radius:12px;display:block;border:1px solid var(--border)}
+  .gifbox figcaption{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px;font-family:'Courier New',monospace}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+  @media(max-width:400px){.grid{grid-template-columns:1fr}}
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+    display:flex;flex-direction:column;gap:10px;
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(0,255,136,.55);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+  .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .card h3{font-size:1.12rem;word-break:break-word}
+  .card h3 a{color:var(--text)}
+  .card h3 a:hover{color:var(--green);text-decoration:none}
+  .star{color:#e3b341;font-size:.9rem;white-space:nowrap}
+  .card p{color:var(--muted);font-size:.96rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(0,212,255,.1);color:var(--cyan);border:1px solid rgba(0,212,255,.3)}
+  .tag.py{background:rgba(55,118,171,.18);color:#7cc4ff;border-color:rgba(55,118,171,.5)}
+  .tag.kt{background:rgba(127,82,255,.16);color:#c4a8ff;border-color:rgba(127,82,255,.45)}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .skill h3{font-size:1.02rem;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(13,19,34,.85);color:var(--muted)}
+  .chip:hover{color:var(--green);border-color:rgba(0,255,136,.5)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+  .stats img{max-width:100%;height:auto;border-radius:12px}
+
+  .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .social{
+    padding:11px 22px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(13,19,34,.85);color:var(--text);font-weight:600;font-size:.95rem;
+    transition:transform .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .social:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(0,255,136,.6);color:var(--green)}
+
+  footer{border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted)}
+  footer .anon{font-style:italic;margin-bottom:10px}
+  footer .mono{font-family:'Courier New',monospace;font-size:.9rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">XD4RK<span>-</span>W4RR10R</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/130215528?v=4" alt="XD Jibon Mahmud" />
+    <h1>Hi 👋 I'm <span class="grad">XD Jibon Mahmud</span></h1>
+    <p class="handle"><b>XD4RK-W4RR10R</b> · XDark Warrior</p>
+    <p class="tagline">Python programmer and cyber security enthusiast building tools for Termux, Linux and Android since 2023.</p>
+    <p class="typed-line">&gt; <span id="typed"></span><span class="cursor"></span></p>
+    <div class="badges">
+      <span class="badge g">Python</span>
+      <span class="badge">Cyber Security</span>
+      <span class="badge p">Ethical Hacking</span>
+      <span class="badge c">Android</span>
+      <span class="badge">Termux</span>
+      <span class="badge c">Linux</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="https://github.com/XD4RK-W4RR10R" target="_blank" rel="noopener">GitHub Profile</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="hash">#</span> About Me</h2>
+    <p class="sub">The rarest common race on earth — meet us, we are the hackers.</p>
+    <div class="about">
+      <div class="panel">
+        <ul>
+          <li>🔭 Currently working on <b>Python Programming</b></li>
+          <li>🛠️ Building tools for <b>Termux, Linux and Android</b></li>
+          <li>👯 Looking to collaborate on <b>Cyber Security Projects</b></li>
+          <li>📝 Writing articles on <a href="https://xdark-warrior.github.io" target="_blank" rel="noopener"><b>XDark Warrior - Team XD</b></a></li>
+          <li>💬 Ask me about <b>Cyber Security, Ethical Hacking, Python Programming</b></li>
+          <li>📫 Reach me at <a href="mailto:xdarkwarrior0@gmail.com"><b>xdarkwarrior0@gmail.com</b></a></li>
+          <li>⚡ Fun fact: <b>Has access to sensitive data — hides passwords under the keyboard</b></li>
+        </ul>
+        <p class="quote">“We are cheaters... but we don't cheat humanity! We hate study... but we love technology! The world can't change us... but we can change the world!”</p>
+      </div>
+      <figure class="gifbox">
+        <img src="https://media.tenor.com/rePDfDWO3XoAAAAd/hacking.gif" alt="Coding" loading="lazy" />
+        <figcaption>// coding mode: ON</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><span class="hash">#</span> Featured Projects</h2>
+    <p class="sub">Open-source tools and Android projects from my GitHub.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/Termux-Basic-Package-Setup" target="_blank" rel="noopener">Termux-Basic-Package-Setup</a></h3>
+          <span class="star">★ 9</span>
+        </div>
+        <p>All-in-one basic package setup tool for Termux &amp; Linux — profile-based installs (basic / standard / advanced / full), running since 2023.</p>
+        <div class="tags"><span class="tag py">Python</span><span class="tag">Termux</span><span class="tag">Linux</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/WiFi-Phantom" target="_blank" rel="noopener">WiFi-Phantom</a></h3>
+          <span class="star">★ 0</span>
+        </div>
+        <p>Advanced Wi-Fi security suite for rooted &amp; non-rooted Android devices — no external adapter required.</p>
+        <div class="tags"><span class="tag py">Python</span><span class="tag">Wi-Fi</span><span class="tag">Android</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/telegram-scraper-tool" target="_blank" rel="noopener">telegram-scraper-tool</a></h3>
+          <span class="star">★ 2</span>
+        </div>
+        <p>Advanced Telegram group/channel scraper and auto-adder tool, built on Telethon.</p>
+        <div class="tags"><span class="tag py">Python</span><span class="tag">Telegram</span><span class="tag">Telethon</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/File-Dump" target="_blank" rel="noopener">File-Dump</a></h3>
+          <span class="star">★ 3</span>
+        </div>
+        <p>Facebook file dumping tools.</p>
+        <div class="tags"><span class="tag py">Python</span><span class="tag">Facebook</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/FloatDesk" target="_blank" rel="noopener">FloatDesk</a></h3>
+          <span class="star">★ 0</span>
+        </div>
+        <p>Floating Android project.</p>
+        <div class="tags"><span class="tag kt">Kotlin</span><span class="tag">Android</span></div>
+      </article>
+
+      <article class="card">
+        <div class="top">
+          <h3><a href="https://github.com/XD4RK-W4RR10R/GAISZip2Apk" target="_blank" rel="noopener">GAISZip2Apk</a></h3>
+          <span class="star">★ 0</span>
+        </div>
+        <p>ZIP to APK Android utility.</p>
+        <div class="tags"><span class="tag kt">Kotlin</span><span class="tag">Android</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2><span class="hash">#</span> Languages &amp; Tools</h2>
+    <p class="sub">What I build with.</p>
+    <div class="skills">
+      <div class="panel skill">
+        <h3>💻 Languages</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">Java</span>
+          <span class="chip">JavaScript</span><span class="chip">PHP</span><span class="chip">Ruby</span>
+          <span class="chip">C</span><span class="chip">C++</span><span class="chip">Bash</span>
+          <span class="chip">HTML</span><span class="chip">CSS</span>
+        </div>
+      </div>
+      <div class="panel skill">
+        <h3>📱 Mobile &amp; Web</h3>
+        <div class="chips">
+          <span class="chip">Android</span><span class="chip">Cordova</span><span class="chip">Bootstrap</span>
+          <span class="chip">Node.js</span><span class="chip">Firebase</span><span class="chip">Appwrite</span>
+        </div>
+      </div>
+      <div class="panel skill">
+        <h3>☁️ Platforms &amp; Databases</h3>
+        <div class="chips">
+          <span class="chip">Linux</span><span class="chip">Git</span><span class="chip">Docker</span>
+          <span class="chip">Azure</span><span class="chip">Google Cloud</span><span class="chip">MySQL</span>
+          <span class="chip">SQL Server</span><span class="chip">Oracle</span>
+        </div>
+      </div>
+      <div class="panel skill">
+        <h3>🎨 Design &amp; Creative</h3>
+        <div class="chips">
+          <span class="chip">Photoshop</span><span class="chip">Sketch</span>
+          <span class="chip">Adobe XD</span><span class="chip">Unity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="wrap">
+    <h2><span class="hash">#</span> GitHub Stats</h2>
+    <p class="sub">Live from GitHub.</p>
+    <div class="stats">
+      <img height="165" src="https://github-readme-stats.vercel.app/api?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;theme=tokyonight&amp;hide_border=true" alt="GitHub stats" loading="lazy" />
+      <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" alt="Top languages" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap" style="text-align:center">
+    <h2><span class="hash">#</span> Connect With Me</h2>
+    <p class="sub">Find me around the internet.</p>
+    <div class="socials">
+      <a class="social" href="https://github.com/XD4RK-W4RR10R" target="_blank" rel="noopener">GitHub</a>
+      <a class="social" href="https://x.com/xdark_warrior" target="_blank" rel="noopener">X / Twitter</a>
+      <a class="social" href="https://facebook.com/xdarkwarrior" target="_blank" rel="noopener">Facebook</a>
+      <a class="social" href="https://instagram.com/xdark_warrior" target="_blank" rel="noopener">Instagram</a>
+      <a class="social" href="https://www.youtube.com/@xdark_warrior" target="_blank" rel="noopener">YouTube</a>
+      <a class="social" href="https://xdark-warrior.github.io" target="_blank" rel="noopener">Website</a>
+      <a class="social" href="mailto:xdarkwarrior0@gmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="anon">“We are Anonymous. We are Legion. We do not forgive. We do not forget. Expect us.”</p>
+    <p class="mono">© <span id="year"></span> XD Jibon Mahmud · XD4RK-W4RR10R · XDark Warrior</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const lines = [
+    'Python Programming',
+    'Cyber Security',
+    'Ethical Hacking',
+    'Termux & Linux Tools',
+    'Android Development'
+  ];
+  const el = document.getElementById('typed');
+  let li = 0, ci = 0, deleting = false;
+  function tick(){
+    const word = lines[li];
+    el.textContent = word.slice(0, ci);
+    if(!deleting){
+      ci++;
+      if(ci > word.length){ deleting = true; return setTimeout(tick, 1600); }
+      return setTimeout(tick, 75);
+    } else {
+      ci--;
+      if(ci === 0){ deleting = false; li = (li + 1) % lines.length; return setTimeout(tick, 350); }
+      return setTimeout(tick, 38);
+    }
+  }
+  tick();
+</script>
+</body>
+</html>
