@@ -456,16 +456,17 @@
       <div class="panel">
         <h3 style="font-family:var(--mono);margin-bottom:10px">📊 GitHub Stats</h3>
         <ul class="stat-rows">
-          <li><span>Repositories</span><b>7</b></li>
-          <li><span>Total stars</span><b>★ 17</b></li>
-          <li><span>Total forks</span><b>1</b></li>
-          <li><span>Followers</span><b>13</b></li>
-          <li><span>Following</span><b>8</b></li>
-          <li><span>Profile since</span><b>2023</b></li>
+          <li><span>Repositories</span><b id="statRepos">7</b></li>
+          <li><span>Total stars</span><b id="statStars">★ 17</b></li>
+          <li><span>Total forks</span><b id="statForks">1</b></li>
+          <li><span>Followers</span><b id="statFollowers">13</b></li>
+          <li><span>Following</span><b id="statFollowing">8</b></li>
+          <li><span>Profile since</span><b id="statSince">2023</b></li>
         </ul>
       </div>
       <div class="panel">
         <h3 style="font-family:var(--mono);margin-bottom:6px">🧬 Top Languages</h3>
+        <div id="langBars">
         <div class="lang">
           <div class="lrow"><b>Python</b><span>4 repos</span></div>
           <div class="bar"><i style="width:57%"></i></div>
@@ -478,7 +479,8 @@
           <div class="lrow"><b>HTML</b><span>1 repo</span></div>
           <div class="bar"><i class="html" style="width:14%"></i></div>
         </div>
-        <p class="stats-note">// by repository count</p>
+        </div>
+        <p class="stats-note" id="statsNote">// by repository count · auto-updated from GitHub</p>
       </div>
     </div>
   </div>
@@ -594,6 +596,42 @@
       out.innerHTML += '\n<span class="p">root@xdark:~#</span> ' + raw.replace(/</g,'&lt;') + (res ? '\n' + res + '\n' : '\n');
       out.scrollTop = out.scrollHeight;
     });
+  })();
+  /* live GitHub stats (auto-update on every visit) */
+  (function(){
+    const user = 'XD4RK-W4RR10R';
+    const set = (id, v) => { const n = document.getElementById(id); if(n && v !== undefined && v !== null) n.textContent = v; };
+    fetch('https://api.github.com/users/' + user)
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(u => {
+        set('statFollowers', u.followers);
+        set('statFollowing', u.following);
+        if(u.created_at) set('statSince', new Date(u.created_at).getFullYear());
+      })
+      .catch(() => {});
+    fetch('https://api.github.com/users/' + user + '/repos?per_page=100&type=owner')
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(repos => {
+        if(!Array.isArray(repos) || !repos.length) return;
+        set('statRepos', repos.length);
+        set('statStars', '★ ' + repos.reduce((a, r) => a + (r.stargazers_count || 0), 0));
+        set('statForks', repos.reduce((a, r) => a + (r.forks_count || 0), 0));
+        const counts = {};
+        repos.forEach(r => { if(r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+        const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+        const classes = ['', 'kt', 'html'];
+        const box = document.getElementById('langBars');
+        if(box && top.length){
+          box.innerHTML = top.map(([lang, n], i) =>
+            '<div class="lang"><div class="lrow"><b>' + lang + '</b><span>' + n + (n === 1 ? ' repo' : ' repos') + '</span></div>' +
+            '<div class="bar"><i class="' + classes[i] + '" style="width:' + Math.round(n / total * 100) + '%"></i></div></div>'
+          ).join('');
+        }
+        const note = document.getElementById('statsNote');
+        if(note) note.textContent = '// by repository count · auto-updated from GitHub ✓';
+      })
+      .catch(() => {});
   })();
 </script>
 </body>
