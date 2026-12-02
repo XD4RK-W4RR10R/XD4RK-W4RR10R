@@ -240,8 +240,20 @@
   }
   .chip:hover{color:var(--green);border-color:rgba(0,255,65,.55);box-shadow:0 0 14px rgba(0,255,65,.16)}
 
-  .stats{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-  .stats img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.stats-grid{grid-template-columns:1fr}}
+  .stat-rows{list-style:none;font-family:var(--mono)}
+  .stat-rows li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(20,48,31,.9);color:var(--muted)}
+  .stat-rows li:last-child{border-bottom:none}
+  .stat-rows b{color:var(--green);text-shadow:0 0 10px rgba(0,255,65,.45)}
+  .lang{margin:14px 0;font-family:var(--mono);font-size:.9rem}
+  .lang .lrow{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:6px}
+  .lang .lrow b{color:var(--text)}
+  .bar{height:9px;border-radius:99px;background:#0a1410;border:1px solid var(--border);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--green-dim),var(--green));box-shadow:0 0 12px rgba(0,255,65,.55)}
+  .bar i.kt{background:linear-gradient(90deg,#b3001b,var(--red));box-shadow:0 0 12px rgba(255,42,60,.5)}
+  .bar i.html{background:linear-gradient(90deg,#0091b3,var(--cyan));box-shadow:0 0 12px rgba(0,229,255,.5)}
+  .stats-note{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:16px}
 
   .socials{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .social{
@@ -438,11 +450,36 @@
 
 <section id="stats">
   <div class="wrap">
-    <h2><span class="hash">#</span> <span class="path">./stats --live</span></h2>
-    <p class="sub">Live telemetry from GitHub.</p>
-    <div class="stats">
-      <img height="165" src="https://github-readme-stats.vercel.app/api?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;theme=tokyonight&amp;hide_border=true" alt="GitHub stats" loading="lazy" />
-      <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs?username=xd4rk-w4rr10r&amp;show_icons=true&amp;locale=en&amp;layout=compact&amp;theme=tokyonight&amp;hide_border=true" alt="Top languages" loading="lazy" />
+    <h2><span class="hash">#</span> <span class="path">./stats</span></h2>
+    <p class="sub">Telemetry from GitHub.</p>
+    <div class="stats-grid">
+      <div class="panel">
+        <h3 style="font-family:var(--mono);margin-bottom:10px">📊 GitHub Stats</h3>
+        <ul class="stat-rows">
+          <li><span>Repositories</span><b>7</b></li>
+          <li><span>Total stars</span><b>★ 17</b></li>
+          <li><span>Total forks</span><b>1</b></li>
+          <li><span>Followers</span><b>13</b></li>
+          <li><span>Following</span><b>8</b></li>
+          <li><span>Profile since</span><b>2023</b></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 style="font-family:var(--mono);margin-bottom:6px">🧬 Top Languages</h3>
+        <div class="lang">
+          <div class="lrow"><b>Python</b><span>4 repos</span></div>
+          <div class="bar"><i style="width:57%"></i></div>
+        </div>
+        <div class="lang">
+          <div class="lrow"><b>Kotlin</b><span>2 repos</span></div>
+          <div class="bar"><i class="kt" style="width:29%"></i></div>
+        </div>
+        <div class="lang">
+          <div class="lrow"><b>HTML</b><span>1 repo</span></div>
+          <div class="bar"><i class="html" style="width:14%"></i></div>
+        </div>
+        <p class="stats-note">// by repository count</p>
+      </div>
     </div>
   </div>
 </section>
