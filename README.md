@@ -74,8 +74,9 @@
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=xd4rk-w4rr10r&show_icons=true&locale=en&theme=tokyonight&hide_border=true" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs?username=xd4rk-w4rr10r&show_icons=true&locale=en&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+<img src="https://img.shields.io/github/stars/XD4RK-W4RR10R?style=for-the-badge&logo=github&label=Total%20Stars&color=00c853" alt="Total stars" />
+<img src="https://img.shields.io/github/followers/XD4RK-W4RR10R?style=for-the-badge&logo=github&label=Followers&color=00c853" alt="Followers" />
+<img src="https://img.shields.io/badge/Profile%20Since-2023-00c853?style=for-the-badge&logo=github&logoColor=white" alt="Profile since 2023" />
 
 <img src="https://streak-stats.demolab.com/?user=xd4rk-w4rr10r&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 
