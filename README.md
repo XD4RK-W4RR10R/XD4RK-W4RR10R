@@ -4,6 +4,10 @@
 
 ### `XD4RK-W4RR10R` · XDark Warrior
 
+**Cyber Security Specialist | Ethical Hacker | Red Team Mindset 🥶**
+
+🌐 Portfolio: **[xd4rk-w4rr10r.github.io/XD4RK-W4RR10R](https://xd4rk-w4rr10r.github.io/XD4RK-W4RR10R/)**
+
 <img src="https://komarev.com/ghpvc/?username=xd4rk-w4rr10r&label=Profile%20views&color=0e75b6&style=flat" alt="Profile views" />
 <a href="https://github.com/XD4RK-W4RR10R?tab=followers"><img src="https://img.shields.io/github/followers/XD4RK-W4RR10R?label=Followers&style=flat&color=0e75b6" alt="GitHub followers" /></a>
 <a href="https://twitter.com/xdark_warrior"><img src="https://img.shields.io/twitter/follow/xdark_warrior?logo=twitter&style=flat" alt="Twitter follow" /></a>
@@ -13,6 +17,7 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Cyber Security](https://img.shields.io/badge/Cyber%20Security-000000?style=for-the-badge&logo=kalilinux&logoColor=white)
 ![Ethical Hacking](https://img.shields.io/badge/Ethical%20Hacking-1a1a2e?style=for-the-badge&logo=hackthebox&logoColor=white)
+![Red Team](https://img.shields.io/badge/Red%20Team-ff2a3c?style=for-the-badge&logo=target&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Termux](https://img.shields.io/badge/Termux-000000?style=for-the-badge&logo=termux&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
