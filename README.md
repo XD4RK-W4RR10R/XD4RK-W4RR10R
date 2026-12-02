@@ -26,7 +26,7 @@
 
 </div>
 
-<img align="right" alt="Coding" width="380" src="https://media.tenor.com/rePDfDWO3XoAAAAd/hacking.gif" />
+<img align="right" alt="Coding" width="360" src="https://media.tenor.com/rePDfDWO3XoAAAAW/hacking.gif" />
 
 ## 🧑‍💻 About Me
 
