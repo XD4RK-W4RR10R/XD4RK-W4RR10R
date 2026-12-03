@@ -50,7 +50,7 @@
 | [**telegram-scraper-tool**](https://github.com/XD4RK-W4RR10R/telegram-scraper-tool) | Advanced Telegram group/channel scraper and auto-adder tool, built on Telethon | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Stars](https://img.shields.io/github/stars/XD4RK-W4RR10R/telegram-scraper-tool?style=flat-square) |
 | [**File-Dump**](https://github.com/XD4RK-W4RR10R/File-Dump) | Facebook file dumping tools | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Stars](https://img.shields.io/github/stars/XD4RK-W4RR10R/File-Dump?style=flat-square) |
 | [**FloatDesk**](https://github.com/XD4RK-W4RR10R/FloatDesk) | Floating Android project | ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) ![Stars](https://img.shields.io/github/stars/XD4RK-W4RR10R/FloatDesk?style=flat-square) |
-| [**GAISZip2Apk**](https://github.com/XD4RK-W4RR10R/GAISZip2Apk) | ZIP to APK Android utility | ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) ![Stars](https://img.shields.io/github/stars/XD4RK-W4RR10R/GAISZip2Apk?style=flat-square) |
+| [**XDZip2Apk**](https://github.com/XD4RK-W4RR10R/XDZip2Apk) | ZIP to APK Android utility | ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white) ![Stars](https://img.shields.io/github/stars/XD4RK-W4RR10R/XDZip2Apk?style=flat-square) |
 
 ## 🧰 Languages and Tools
 
