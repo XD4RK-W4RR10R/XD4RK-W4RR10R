@@ -94,6 +94,6 @@
 
 <div align="center">
 
-*“We are Anonymous. We are Legion. We do not forgive. We do not forget. Expect us.”*
+*“I don't chase access. Access finds XD.”*
 
 </div>
